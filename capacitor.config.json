@@ -1,0 +1,8 @@
+{
+  "appId": "com.joeroz.tightspot3d",
+  "appName": "Tight Spot 3D",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

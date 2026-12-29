@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Tight Spot 3D</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- Top HUD bar -->
+    <header id="hud-top" class="hud hud-top">
+      <div class="hud-left">
+        <span class="course-name">10. City parallel</span>
+        <span class="hud-chip" id="hits-chip">Hits 0/3</span>
+        <span class="hud-chip" id="coins-chip">2650 coins</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-chip" id="stars-chip">★☆☆</span>
+        <button id="mute-btn" class="hud-btn" aria-label="Mute">🔊</button>
+      </div>
+    </header>
+
+    <!-- Bottom-left: speed -->
+    <div id="speedo" class="hud hud-speedo">
+      <span id="speed-val">0</span><small>km/h</small>
+    </div>
+
+    <!-- Bottom-right: gear + hold time -->
+    <div id="gearbox" class="hud hud-gear">
+      <span id="gear-val">Gear D</span>
+      <span id="hold-val">hold 0.0s</span>
+    </div>
+
+    <!-- Center messages / results -->
+    <div id="banner" class="hud banner hidden"></div>
+
+    <!-- Touch controls (shown on coarse pointers / Android) -->
+    <div id="touch-controls" class="touch-controls">
+      <div class="tc-left">
+        <button class="tc-btn" data-key="left">◀</button>
+        <button class="tc-btn" data-key="right">▶</button>
+      </div>
+      <div class="tc-right">
+        <button class="tc-btn tc-wide" data-key="handbrake">HB</button>
+        <button class="tc-btn" data-key="brake">▼</button>
+        <button class="tc-btn tc-wide" data-key="throttle">▲</button>
+      </div>
+    </div>
+
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-card">
+        <h1>Tight Spot 3D</h1>
+        <p>Park in the marked space before time runs out.<br />Avoid hits — you only get 3.</p>
+        <p class="controls-hint">WASD / Arrows to drive · Space = handbrake</p>
+        <button id="start-btn">Start Engine</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
