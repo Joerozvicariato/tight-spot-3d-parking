@@ -10,6 +10,7 @@ def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 android {
     namespace = "com.joeroz.tightspot3d"
     compileSdk = rootProject.ext.compileSdkVersion
+    compileSdkMinor = 2
     defaultConfig {
         applicationId "com.joeroz.tightspot3d"
         minSdkVersion rootProject.ext.minSdkVersion

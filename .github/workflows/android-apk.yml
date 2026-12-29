@@ -37,7 +37,7 @@ jobs:
           SDKM=${SDKM:-$(command -v sdkmanager)}
           echo "Using sdkmanager: $SDKM"
           yes | "$SDKM" --licenses || true
-          "$SDKM" "platforms;android-36"
+          "$SDKM" "platforms;android-37.2"
           # AGP auto-downloads any missing build-tools once licenses are accepted.
 
       - name: Install dependencies
