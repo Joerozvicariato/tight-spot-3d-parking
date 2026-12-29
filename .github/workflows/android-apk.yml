@@ -29,11 +29,15 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # ubuntu-latest ships with the Android SDK preinstalled.
+      # ubuntu-latest ships with the Android SDK preinstalled, but
+      # sdkmanager is not on PATH — resolve it under $ANDROID_HOME.
       - name: Accept licenses and install SDK platform
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-37"
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          SDKM=${SDKM:-$(command -v sdkmanager)}
+          echo "Using sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses || true
+          "$SDKM" "platforms;android-37"
           # AGP auto-downloads any missing build-tools once licenses are accepted.
 
       - name: Install dependencies
